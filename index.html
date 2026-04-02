@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - 现代课程学习平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#10b981',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .transition-custom {
+                transition: all 0.3s ease;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-graduation-cap text-primary text-2xl"></i>
+                <span class="text-xl font-bold text-dark">EduLearn</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#" class="text-gray-700 hover:text-primary transition-custom font-medium">首页</a>
+                <a href="#courses" class="text-gray-700 hover:text-primary transition-custom font-medium">课程</a>
+                <a href="#features" class="text-gray-700 hover:text-primary transition-custom font-medium">特色</a>
+                <a href="#testimonials" class="text-gray-700 hover:text-primary transition-custom font-medium">评价</a>
+                <a href="#contact" class="text-gray-700 hover:text-primary transition-custom font-medium">联系我们</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="hidden md:block px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-600 transition-custom">登录</button>
+                <button class="block md:px-4 md:py-2 border border-primary text-primary rounded-md hover:bg-primary hover:text-white transition-custom">注册</button>
+                <button class="md:hidden text-gray-700 hover:text-primary">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="pt-28 pb-16 bg-gradient-to-r from-blue-50 to-indigo-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold text-dark mb-4 text-shadow">
+                        提升技能，<br>
+                        <span class="text-primary">开启学习之旅</span>
+                    </h1>
+                    <p class="text-gray-600 mb-6 text-lg">
+                        探索我们丰富的课程资源，由行业专家精心打造，助您实现职业目标和个人成长。
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button class="px-6 py-3 bg-primary text-white rounded-md hover:bg-blue-600 transition-custom font-medium">
+                            浏览课程
+                        </button>
+                        <button class="px-6 py-3 border border-primary text-primary rounded-md hover:bg-primary hover:text-white transition-custom font-medium">
+                            了解更多
+                        </button>
+                    </div>
+                    <div class="mt-8 flex items-center space-x-4">
+                        <div class="flex -space-x-2">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=student%20avatar%20portrait&image_size=square" alt="学生头像" class="w-10 h-10 rounded-full border-2 border-white">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=student%20avatar%20portrait&image_size=square" alt="学生头像" class="w-10 h-10 rounded-full border-2 border-white">
+                            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=student%20avatar%20portrait&image_size=square" alt="学生头像" class="w-10 h-10 rounded-full border-2 border-white">
+                            <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center border-2 border-white text-xs font-bold">
+                                10k+
+                            </div>
+                        </div>
+                        <p class="text-gray-600">
+                            <span class="font-bold text-dark">10,000+</span> 学生正在学习
+                        </p>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20online%20learning%20platform%20interface&image_size=landscape_16_9" alt="在线学习平台" class="rounded-lg shadow-xl w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色功能 -->
+    <section id="features" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">为什么选择 EduLearn</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    我们提供高质量的课程内容和学习体验，帮助您实现学习目标
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition-custom">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-certificate text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">行业认证</h3>
+                    <p class="text-gray-600">
+                        获得行业认可的证书，提升您的职业竞争力
+                    </p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition-custom">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-laptop text-secondary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">灵活学习</h3>
+                    <p class="text-gray-600">
+                        随时随地学习，根据自己的节奏和时间安排
+                    </p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition-custom">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fa fa-users text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-dark mb-2">专家指导</h3>
+                    <p class="text-gray-600">
+                        由行业专家和资深教师提供专业指导和支持
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热门课程 -->
+    <section id="courses" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-3xl font-bold text-dark">热门课程</h2>
+                <a href="#" class="text-primary hover:text-blue-600 transition-custom font-medium">
+                    查看全部 <i class="fa fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 课程卡片 1 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-custom">
+                    <div class="relative">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=web%20development%20course%20thumbnail&image_size=landscape_4_3" alt="Web开发课程" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4 bg-primary text-white text-xs font-bold px-2 py-1 rounded">
+                            热门
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <span class="bg-blue-100 text-primary text-xs font-medium px-2 py-1 rounded">前端开发</span>
+                            <span class="ml-auto text-gray-500 text-sm">
+                                <i class="fa fa-star text-yellow-400"></i> 4.9
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-2">现代Web开发精通</h3>
+                        <p class="text-gray-600 mb-4">
+                            掌握HTML5、CSS3、JavaScript和现代前端框架，成为专业Web开发者
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary font-bold text-xl">¥299</span>
+                            <button class="px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-600 transition-custom">
+                                立即报名
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 课程卡片 2 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-custom">
+                    <div class="relative">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=data%20science%20course%20thumbnail&image_size=landscape_4_3" alt="数据科学课程" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <span class="bg-green-100 text-secondary text-xs font-medium px-2 py-1 rounded">数据科学</span>
+                            <span class="ml-auto text-gray-500 text-sm">
+                                <i class="fa fa-star text-yellow-400"></i> 4.8
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-2">数据科学与机器学习</h3>
+                        <p class="text-gray-600 mb-4">
+                            学习数据分析、机器学习算法和数据可视化，开启数据科学职业生涯
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary font-bold text-xl">¥399</span>
+                            <button class="px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-600 transition-custom">
+                                立即报名
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 课程卡片 3 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-custom">
+                    <div class="relative">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ui%20ux%20design%20course%20thumbnail&image_size=landscape_4_3" alt="UI/UX设计课程" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-2">
+                            <span class="bg-purple-100 text-purple-600 text-xs font-medium px-2 py-1 rounded">设计</span>
+                            <span class="ml-auto text-gray-500 text-sm">
+                                <i class="fa fa-star text-yellow-400"></i> 4.7
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark mb-2">UI/UX设计精品课程</h3>
+                        <p class="text-gray-600 mb-4">
+                            学习用户界面设计和用户体验原则，创建令人惊叹的数字产品
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-primary font-bold text-xl">¥249</span>
+                            <button class="px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-600 transition-custom">
+                                立即报名
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学习体验 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=interactive%20learning%20experience&image_size=landscape_16_9" alt="学习体验" class="rounded-lg shadow-xl w-full">
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="text-3xl font-bold text-dark mb-4">沉浸式学习体验</h2>
+                    <p class="text-gray-600 mb-6">
+                        我们的课程设计注重互动性和实用性，通过实践项目和实时反馈，让您获得最佳学习效果。
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                                <i class="fa fa-check text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-dark">互动练习</h4>
+                                <p class="text-gray-600">通过实时练习巩固所学知识</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                                <i class="fa fa-check text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-dark">项目实战</h4>
+                                <p class="text-gray-600">完成真实项目，建立作品集</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-3 mt-0.5">
+                                <i class="fa fa-check text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-dark">社区支持</h4>
+                                <p class="text-gray-600">加入学习社区，与同学和导师交流</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <button class="mt-8 px-6 py-3 bg-primary text-white rounded-md hover:bg-blue-600 transition-custom font-medium">
+                        开始免费试听
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学生评价 -->
+    <section id="testimonials" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">学生评价</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    听听我们的学生如何评价他们的学习体验
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 评价 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-custom">
+                    <div class="flex items-center mb-4">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20person%20avatar&image_size=square" alt="学生头像" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-dark">李明</h4>
+                            <p class="text-gray-500 text-sm">Web开发工程师</p>
+                        </div>
+                    </div>
+                    <div class="text-yellow-400 mb-4">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <p class="text-gray-600">
+                        "EduLearn的Web开发课程非常棒，内容全面且实用，老师讲解清晰，让我在短时间内掌握了现代前端技术，成功找到了理想的工作。"
+                    </p>
+                </div>
+                <!-- 评价 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-custom">
+                    <div class="flex items-center mb-4">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20woman%20avatar&image_size=square" alt="学生头像" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-dark">王芳</h4>
+                            <p class="text-gray-500 text-sm">数据分析师</p>
+                        </div>
+                    </div>
+                    <div class="text-yellow-400 mb-4">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star-half-o"></i>
+                    </div>
+                    <p class="text-gray-600">
+                        "数据科学课程内容丰富，实战项目多，学习过程中得到了老师的及时指导，现在我已经能够独立完成数据分析工作了。"
+                    </p>
+                </div>
+                <!-- 评价 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-custom">
+                    <div class="flex items-center mb-4">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=young%20professional%20avatar&image_size=square" alt="学生头像" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-dark">张伟</h4>
+                            <p class="text-gray-500 text-sm">UI设计师</p>
+                        </div>
+                    </div>
+                    <div class="text-yellow-400 mb-4">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </div>
+                    <p class="text-gray-600">
+                        "UI/UX设计课程让我对设计有了全新的认识，从基础理论到实践技巧，老师都讲解得非常详细，我的设计能力得到了很大提升。"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-dark mb-4">联系我们</h2>
+                    <p class="text-gray-600">
+                        如有任何问题或建议，欢迎随时联系我们
+                    </p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-medium mb-2">姓名</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 font-medium mb-2">邮箱</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-gray-700 font-medium mb-2">主题</label>
+                            <input type="text" id="subject" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-gray-700 font-medium mb-2">留言</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="px-8 py-3 bg-primary text-white rounded-md hover:bg-blue-600 transition-custom font-medium">
+                                发送留言
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fa fa-graduation-cap text-primary text-2xl"></i>
+                        <span class="text-xl font-bold">EduLearn</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        提供高质量的在线学习课程，帮助您实现职业目标和个人成长
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                            <i class="fa fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                            <i class="fa fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-custom">首页</a></li>
+                        <li><a href="#courses" class="text-gray-400 hover:text-white transition-custom">课程</a></li>
+                        <li><a href="#features" class="text-gray-400 hover:text-white transition-custom">特色</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-white transition-custom">评价</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-custom">联系我们</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">课程分类</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-custom">Web开发</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-custom">数据科学</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-custom">UI/UX设计</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-custom">移动开发</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-custom">人工智能</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">联系我们</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fa fa-map-marker mr-3 text-primary"></i>
+                            <span class="text-gray-400">北京市朝阳区教育大厦</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-3 text-primary"></i>
+                            <span class="text-gray-400">400-123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-3 text-primary"></i>
+                            <span class="text-gray-400">info@edulearn.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2026 EduLearn. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 回到顶部按钮
+        const backToTopButton = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 导航栏滚动效果
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2');
+                nav.classList.remove('py-3');
+            } else {
+                nav.classList.add('py-3');
+                nav.classList.remove('py-2');
+            }
+        });
+    </script>
+</body>
+</html>
